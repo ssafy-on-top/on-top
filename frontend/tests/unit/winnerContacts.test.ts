@@ -21,6 +21,9 @@ it('shows only validated award fields and groups multiple wins into one weekly c
 it('accepts the server phone formats and enforces the announced submission deadline', () => {
   expect(normalizePhone('010-0000-0000')).toBe('01000000000')
   expect(normalizePhone('011 000 0003')).toBe('0110000003')
+  expect(parseReceipt({ weekStart: week, status: 'SUBMITTED', maskedPhone: '***-****-4567',
+    expiresAt: '2026-11-23T00:00:00Z', submissionDeadline: base.submissionDeadline }, week).maskedPhone)
+    .toBe('***-****-4567')
   expect(normalizePhone('010-000-0004')).toBeNull()
   expect(canSubmit('NOT_SUBMITTED', base.submissionDeadline, Date.parse(base.submissionDeadline) - 1)).toBe(true)
   expect(canSubmit('NOT_SUBMITTED', base.submissionDeadline, Date.parse(base.submissionDeadline))).toBe(false)
